@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Momentum Dashboard - Free",
+  "version": "1.0.0",
+  "description": "Dashboard inspirador e produtivo para sua nova aba - 100% gratuito",
+  "permissions": [
+    "storage",
+    "geolocation"
+  ],
+  "host_permissions": [
+    "https://api.unsplash.com/*",
+    "https://zenquotes.io/*",
+    "https://api.stormglass.io/*"
+  ],
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  }
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Aba</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Background -->
+    <div id="background-container">
+        <div id="background-overlay"></div>
+    </div>
+
+    <!-- Modo Foco -->
+    <div id="focus-mode" class="hidden">
+        <div class="focus-content">
+            <h1 id="focus-greeting"></h1>
+            <h2 id="focus-main-goal"></h2>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="main-content">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="weather-widget" id="weather">
+                <span class="weather-temp">--°</span>
+                <span class="weather-condition">Carregando...</span>
+            </div>
+            
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" title="Alternar tema">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button id="sound-toggle" class="icon-btn" title="Som ambiente">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                </button>
+                <button id="focus-toggle" class="icon-btn" title="Modo foco">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+                <button id="settings-toggle" class="icon-btn" title="Configurações">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.196-15.196l-4.243 4.243m-5.906 5.906l-4.243 4.243M23 12h-6m-6 0H1m20.196 5.196l-4.243-4.243m-5.906-5.906l-4.243-4.243"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Centro -->
+        <main class="center-content">
+            <div class="time-container">
+                <h1 id="clock" class="clock">00:00</h1>
+                <p id="date" class="date">Carregando...</p>
+            </div>
+
+            <div class="greeting-container">
+                <h2 id="greeting" class="greeting">Olá!</h2>
+            </div>
+
+            <div class="main-focus-container">
+                <input 
+                    type="text" 
+                    id="main-focus" 
+                    class="main-focus-input" 
+                    placeholder="Qual seu foco hoje?"
+                    maxlength="100"
+                >
+            </div>
+
+            <div class="quote-container">
+                <p id="quote-text" class="quote-text">"Carregando citação..."</p>
+                <p id="quote-author" class="quote-author">—</p>
+            </div>
+        </main>
+
+        <!-- Sidebar direita -->
+        <aside class="sidebar right-sidebar">
+            <button class="sidebar-toggle" id="sidebar-toggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="sidebar-content">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="todos">Tarefas</button>
+                    <button class="tab-btn" data-tab="habits">Hábitos</button>
+                    <button class="tab-btn" data-tab="notes">Notas</button>
+                    <button class="tab-btn" data-tab="vision">Visão</button>
+                </div>
+
+                <!-- Tarefas -->
+                <div id="todos-tab" class="tab-content active">
+                    <div class="todo-input-container">
+                        <input type="text" id="todo-input" placeholder="Adicionar tarefa..." maxlength="200">
+                        <button id="add-todo-btn">+</button>
+                    </div>
+                    <ul id="todo-list" class="todo-list"></ul>
+                </div>
+
+                <!-- Hábitos -->
+                <div id="habits-tab" class="tab-content">
+                    <div class="habit-input-container">
+                        <input type="text" id="habit-input" placeholder="Novo hábito..." maxlength="100">
+                        <button id="add-habit-btn">+</button>
+                    </div>
+                    <div id="habits-list" class="habits-list"></div>
+                </div>
+
+                <!-- Notas -->
+                <div id="notes-tab" class="tab-content">
+                    <textarea 
+                        id="notes-area" 
+                        class="notes-textarea" 
+                        placeholder="Suas anotações rápidas..."
+                    ></textarea>
+                </div>
+
+                <!-- Vision Board -->
+                <div id="vision-tab" class="tab-content">
+                    <div class="vision-board" id="vision-board">
+                        <button id="add-vision-btn" class="add-vision-btn">+ Adicionar meta/imagem</button>
+                        <div id="vision-items" class="vision-items"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Footer - Atalhos -->
+        <footer class="bottom-bar">
+            <div class="shortcuts-container" id="shortcuts-container">
+                <!-- Atalhos serão injetados aqui -->
+            </div>
+            <button id="add-shortcut-btn" class="add-shortcut-btn">+ Atalho</button>
+        </footer>
+
+        <!-- Barra de pesquisa -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="search-input" 
+                class="search-input" 
+                placeholder="Pesquisar..."
+            >
+            <select id="search-engine" class="search-engine-select">
+                <option value="google">Google</option>
+                <option value="bing">Bing</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Modal de configurações -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" id="close-settings">&times;</button>
+            <h2>Configurações</h2>
+            
+            <div class="settings-section">
+                <h3>Idioma</h3>
+                <select id="language-select">
+                    <option value="pt">Português</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+
+            <div class="settings-section">
+                <h3>Tema</h3>
+                <label>
+                    <input type="radio" name="theme" value="light"> Claro
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="dark"> Escuro
+                </label>
+                <label>
+                    <input type="radio" name="theme" value="auto" checked> Automático
+                </label>
+            </div>
+
+            <div class="settings-section">
+                <h3>APIs</h3>
+                <label>
+                    Unsplash Access Key:
+                    <input type="text" id="unsplash-key" placeholder="Sua chave API">
+                </label>
+                <label>
+                    StormGlass API Key:
+                    <input type="text" id="weather-key" placeholder="Sua chave API">
+                </label>
+            </div>
+
+            <div class="settings-section">
+                <h3>Dados</h3>
+                <button id="export-data">Exportar Dados</button>
+                <button id="import-data">Importar Dados</button>
+                <button id="reset-data" class="danger">Resetar Tudo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de som -->
+    <div id="sound-modal" class="modal hidden">
+        <div class="modal-content small">
+            <button class="modal-close" id="close-sound">&times;</button>
+            <h2>Sons Ambiente</h2>
+            <div class="sound-options">
+                <button class="sound-option" data-sound="rain">🌧️ Chuva</button>
+                <button class="sound-option" data-sound="nature">🌲 Natureza</button>
+                <button class="sound-option" data-sound="cafe">☕ Café</button>
+                <button class="sound-option" data-sound="ocean">🌊 Oceano</button>
+                <button class="sound-option" data-sound="fireplace">🔥 Lareira</button>
+                <button class="sound-option" data-sound="off">🔇 Desligar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/background.js"></script>
+    <script src="js/quotes.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/todos.js"></script>
+    <script src="js/habits.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/shortcuts.js"></script>
+    <script src="js/sounds.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
